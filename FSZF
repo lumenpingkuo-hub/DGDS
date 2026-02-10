@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak Flow - 极致滑雪追踪助手 | 产品经理创造营作品</title>
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --dark: #0a0e17;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #e0e6ed;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+        
+        .btn {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        /* 首屏 Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, #1a2c4e 0%, #0a0e17 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模拟雪山背景装饰 */
+        .bg-mountain {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0,242,255,0.1), transparent);
+            clip-path: polygon(0 100%, 20% 40%, 40% 80%, 60% 30%, 80% 60%, 100% 100%);
+            z-index: 1;
+        }
+
+        .content { z-index: 2; max-width: 800px; padding: 20px; }
+        
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #00f2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p { font-size: 1.25rem; color: #8892b0; margin-bottom: 40px; }
+
+        /* 模拟 App 界面展示 */
+        .mockup-container {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            perspective: 1000px;
+        }
+
+        .phone {
+            width: 280px;
+            height: 560px;
+            background: #111;
+            border-radius: 40px;
+            border: 8px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,242,255,0.2);
+            transform: rotateY(-15deg) rotateX(5deg);
+            transition: transform 0.5s;
+        }
+        
+        .phone:hover { transform: rotateY(0) rotateX(0); }
+
+        /* 手机屏幕内容模拟 */
+        .screen {
+            padding: 20px;
+            height: 100%;
+            background: linear-gradient(180deg, #1a2230 0%, #0a0e17 100%);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .stat-big { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 0.8rem; color: #8892b0; text-transform: uppercase; }
+
+        .map-mock {
+            flex-grow: 1;
+            background: #233;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 简单的地图线条模拟 */
+        .map-line {
+            position: absolute;
+            top: 50%; left: 20%;
+            width: 60%; height: 2px;
+            background: var(--primary);
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PEAK<span>FLOW</span></div>
+        <a href=" " class="btn">下载 App (Demo)</a >
+    </nav>
+
+    <section class="hero">
+        <div class="bg-mountain"></div>
+        <div class="content">
+            <h1>征服每一座雪山<br>数据驱动你的滑行</h1>
+            <p>专为滑雪爱好者打造的智能追踪应用。实时记录速度、坡度与轨迹，生成你的专属3D滑雪报告。</p >
+            <a href="#" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">立即开始体验</a >
+
+            <div class="mockup-container">
+                <div class="phone">
+                    <div class="screen">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                            <span>9:41</span>
+                            <span>100%</span>
+                        </div>
+                        <h3 style="margin-bottom:10px;">实时数据</h3>
+                        <div class="stat-card">
+                            <div class="stat-label">当前速度</div>
+                            <div class="stat-big">52 <span style="font-size:1rem;">km/h</span></div>
+                        </div>
+                        <div class="stat-card" style="display:flex; justify-content:space-between;">
+                            <div>
+                                <div class="stat-label">海拔</div>
+                                <div style="font-size:1.2rem; font-weight:700;">2,450m</div>
+                            </div>
+                            <div>
+                                <div class="stat-label">滑行距离</div>
+                                <div style="font-size:1.2rem; font-weight:700;">12.5km</div>
+                            </div>
+                        </div>
+                        <h3 style="margin-bottom:10px;">3D 轨迹</h3>
+                        <div class="map-mock">
+                            <div class="map-line"></div>
+                            <div style="position:absolute; bottom:10px; left:10px; font-size:0.7rem; color:#666;">Map Data © PeakFlow</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
